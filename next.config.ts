@@ -1,5 +1,10 @@
 import type {NextConfig} from 'next';
 
+// When deploying to GitHub Pages the app is served from a sub-path
+// (e.g. https://<user>.github.io/dharmicviews). Set NEXT_PUBLIC_BASE_PATH
+// to the repo name in CI; leave it empty for local dev / custom-domain deploys.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   eslint: {
@@ -8,29 +13,30 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
-  // Allow access to remote image placeholder.
+  // Static export for GitHub Pages.
+  output: 'export',
+  // Sub-path used by GitHub Pages (e.g. /dharmicviews).
+  basePath,
+  assetPrefix: basePath,
+  // next/image doesn't support its built-in optimiser in static export mode.
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
         hostname: 'picsum.photos',
         port: '',
-        pathname: '/**', // This allows any path under the hostname
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'img.youtube.com',
+        port: '',
+        pathname: '/**',
       },
     ],
   },
-  output: 'standalone',
   transpilePackages: ['motion'],
-  webpack: (config, {dev}) => {
-    // HMR is disabled in AI Studio via DISABLE_HMR env var.
-    // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
-    if (dev && process.env.DISABLE_HMR === 'true') {
-      config.watchOptions = {
-        ignored: /.*/,
-      };
-    }
-    return config;
-  },
 };
 
 export default nextConfig;

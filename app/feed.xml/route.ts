@@ -1,6 +1,11 @@
 import { Feed } from 'feed';
 import { getSortedArticlesData } from '@/lib/articles';
 
+// GET is supported in static export via route handlers only when the route
+// has no dynamic segments AND returns a static Response. Next.js will call
+// this once at build time and write the result to out/feed.xml.
+export const dynamic = 'force-static';
+
 export async function GET() {
   const baseUrl = process.env.APP_URL || 'https://dharmicviews.com';
   
@@ -33,7 +38,7 @@ export async function GET() {
       id: `${baseUrl}/articles/${article.slug}`,
       link: `${baseUrl}/articles/${article.slug}`,
       description: article.description,
-      content: article.description, // In a real app, you might want to include full HTML content here
+      content: article.description,
       author: [
         {
           name: article.author,

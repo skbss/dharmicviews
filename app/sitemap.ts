@@ -2,6 +2,8 @@ import { MetadataRoute } from 'next';
 import { getSortedArticlesData } from '@/lib/articles';
 import { getAllVideos } from '@/lib/videos';
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.APP_URL || 'https://dharmicviews.com';
 
