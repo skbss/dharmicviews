@@ -7,6 +7,11 @@ export const metadata: Metadata = {
     template: '%s | Dharmic Views',
   },
   description: 'A curated collection of digital resources, scriptures, and organizations dedicated to Vedic culture and heritage.',
+  icons: {
+    icon: '/logo.png',
+    shortcut: '/logo.png',
+    apple: '/logo.png',
+  },
   openGraph: {
     title: 'Dharmic Views',
     description: 'A curated collection of digital resources, scriptures, and organizations dedicated to Vedic culture and heritage.',
@@ -14,20 +19,20 @@ export const metadata: Metadata = {
     siteName: 'Dharmic Views',
     images: [
       {
-        url: 'https://picsum.photos/seed/dharmicviews/1200/630',
-        width: 1200,
-        height: 630,
-        alt: 'Dharmic Views',
+        url: `${process.env.APP_URL || 'https://dharmicviews.com'}/logo.png`,
+        width: 512,
+        height: 512,
+        alt: 'Dharmic Views Logo',
       },
     ],
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title: 'Dharmic Views',
     description: 'A curated collection of digital resources, scriptures, and organizations dedicated to Vedic culture and heritage.',
-    images: ['https://picsum.photos/seed/dharmicviews/1200/630'],
+    images: [`${process.env.APP_URL || 'https://dharmicviews.com'}/logo.png`],
   },
   alternates: {
     canonical: process.env.APP_URL || 'https://dharmicviews.com',
@@ -50,7 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         url: process.env.APP_URL || 'https://dharmicviews.com',
         logo: {
           '@type': 'ImageObject',
-          url: 'https://picsum.photos/seed/dharmicviews-logo/512/512',
+          url: `${process.env.APP_URL || 'https://dharmicviews.com'}/logo.png`,
         },
       },
       {
